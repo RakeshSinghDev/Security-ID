@@ -1,0 +1,855 @@
+/* ============================================================
+   SecureID Design System
+   ============================================================ */
+
+:root {
+    --primary: #173BD6;
+    --primary-dark: #1232BD;
+    --bg: #f7f8fc;
+    --text: #111827;
+    --text-muted: #697386;
+    --border: #dce1eb;
+    --success: #16a34a;
+    --error: #ef4444;
+    --card-bg: #ffffff;
+    --font-main: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+.app-container {
+    width: 100%;
+    max-width: 1020px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.web-layout-container {
+    display: flex;
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 16px 48px rgba(18, 38, 90, 0.08);
+    border: 1px solid #e5e8ef;
+    overflow: hidden;
+    min-height: 520px;
+}
+
+.web-branding-panel {
+    width: 44%;
+    background: linear-gradient(135deg, #173BD6 0%, #0c2391 100%);
+    color: white;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.branding-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.branding-logo h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+.branding-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.branding-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+.branding-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.branding-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: white;
+    font-weight: 700;
+}
+
+.web-layout-container .card-container {
+    flex: 1;
+    max-width: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    padding: 40px 48px;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.app-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text);
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: var(--primary);
+    box-shadow: 0 2px 6px rgba(23, 59, 214, 0.18);
+}
+
+.brand-icon svg { display: block; }
+
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 48px;
+    color: #9aa3b4;
+}
+
+.step-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #d4dae6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.step-label {
+    font-size: 0.65rem;
+    margin-top: 4px;
+}
+
+.progress-step.active {
+    color: var(--primary);
+}
+.progress-step.active .step-circle {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+}
+
+.progress-step.completed {
+    color: var(--success);
+}
+.progress-step.completed .step-circle {
+    border-color: var(--success);
+    background: var(--success);
+    color: white;
+}
+
+.progress-line {
+    height: 2px;
+    width: 20px;
+    background: #dce1eb;
+    margin-top: -14px;
+}
+.progress-line.completed {
+    background: var(--success);
+}
+
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+
+.mobile-nav {
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 8px;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+
+/* ============================================================
+   SCREEN
+   ============================================================ */
+
+.screen-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.screen-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+
+/* ============================================================
+   FORM
+   ============================================================ */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(23, 59, 214, 0.08);
+}
+
+input::placeholder { color: #b0b8c8; }
+
+
+/* ============================================================
+   MOBILE NUMBER
+   ============================================================ */
+
+.mobile-input-group {
+    display: flex;
+    gap: 8px;
+}
+.mobile-input-group select {
+    width: 110px;
+    cursor: pointer;
+}
+.mobile-input-group input { flex: 1; }
+
+
+/* ============================================================
+   PASSWORD
+   ============================================================ */
+
+.password-input {
+    position: relative;
+}
+.password-input input {
+    padding-right: 42px;
+}
+.btn-toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.password-reqs {
+    list-style: none;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+.password-reqs li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+}
+.password-reqs span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: white;
+}
+.password-reqs span::after {
+    content: '✓';
+}
+.password-reqs li.met {
+    color: var(--success);
+}
+.password-reqs li.met span {
+    background: var(--success);
+}
+
+
+/* ============================================================
+   CHECKBOX & TERMS
+   ============================================================ */
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    height: auto;
+    margin-top: 3px;
+    accent-color: var(--primary);
+}
+.checkbox-group label {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: #5f6878;
+    line-height: 1.4;
+}
+.checkbox-group label a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
+}
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.checkbox-label input {
+    width: auto !important;
+    height: auto !important;
+    accent-color: var(--primary);
+}
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn-primary, .btn-secondary, .btn-google {
+    width: 100%;
+    height: 43px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+    border: none;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--bg); }
+
+.btn-google {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.btn-google:hover { background: #f8f9fa; }
+
+.btn-link {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: inherit;
+    font-family: inherit;
+}
+.btn-link:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   SCREEN FOOTER / LINKS
+   ============================================================ */
+
+.screen-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #727b8c;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+a:hover { text-decoration: underline; }
+
+.link { font-size: 0.8rem; }
+
+.hidden { display: none !important; }
+
+
+/* ============================================================
+   ERROR BANNER
+   ============================================================ */
+
+.error-banner {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #dc2626;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    margin-bottom: 16px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   OTP INPUTS
+   ============================================================ */
+
+.icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+.icon-circle.lg {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 24px;
+}
+.icon-blue { background: rgba(23, 59, 214, 0.08); color: var(--primary); }
+.icon-green { background: rgba(22, 163, 74, 0.08); color: var(--success); }
+
+.otp-container {
+    display: flex;
+    gap: 9px;
+    justify-content: center;
+    margin: 24px 0 16px;
+}
+.otp-container input {
+    width: 43px;
+    height: 47px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0;
+}
+
+.timer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+.timer strong { color: var(--primary); font-weight: 700; }
+
+.resend-container {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+.resend-container p { margin-bottom: 4px; }
+
+
+/* ============================================================
+   MFA METHOD CARDS
+   ============================================================ */
+
+.method-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.method-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.method-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(23, 59, 214, 0.06);
+}
+
+.method-icon { color: var(--primary); flex-shrink: 0; }
+
+.method-details h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.method-details p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.badge {
+    background: rgba(23, 59, 214, 0.08);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   QR CODE
+   ============================================================ */
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0;
+}
+
+.manual-setup {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.manual-setup summary {
+    cursor: pointer;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.secret-key {
+    background: var(--bg);
+    padding: 12px;
+    border-radius: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 0.9rem;
+    text-align: center;
+    word-break: break-all;
+    border: 1px solid var(--border);
+    letter-spacing: 2px;
+}
+
+
+/* ============================================================
+   SUCCESS SCREEN
+   ============================================================ */
+
+.text-center { text-align: center; }
+
+.status-list {
+    text-align: left;
+    margin: 24px auto;
+    width: fit-content;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.text-green { color: var(--success); }
+
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+
+.dashboard-card {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0 24px;
+    border: 1px solid var(--border);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+}
+.info-row .label { color: var(--text-muted); }
+.info-row .value { font-weight: 600; }
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--success);
+    font-weight: 600;
+    background: rgba(22, 163, 74, 0.08);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+.status-badge .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--success);
+    border-radius: 50%;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.test-result {
+    margin-top: 16px;
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-family: "Courier New", monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-x: auto;
+}
+
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.7rem;
+    color: #9aa1af;
+}
+
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+
+
+/* ============================================================
+   MOBILE RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .app-container {
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .web-layout-container {
+        flex-direction: column;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+    }
+
+    .web-branding-panel {
+        display: none;
+    }
+
+    .app-header {
+        padding: 20px 24px;
+        margin-bottom: 0;
+    }
+
+    .progress-container { display: none; }
+    .step-label { display: none; }
+
+    .web-layout-container .card-container,
+    .card-container {
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        max-width: 100%;
+        padding: 20px 24px 28px;
+        min-height: calc(100vh - 120px);
+    }
+
+    .screen-title { font-size: 1.25rem; }
+    .screen-subtitle { font-size: 0.85rem; }
+
+    .mobile-nav {
+        max-width: 100%;
+        padding: 0 24px;
+    }
+
+    .otp-container input {
+        width: 40px;
+        height: 44px;
+        font-size: 1rem;
+    }
+
+    .otp-container {
+        gap: 6px;
+    }
+
+    .form-group input,
+    .mobile-input-group select {
+        height: 40px;
+        font-size: 0.85rem;
+    }
+
+    .btn-primary, .btn-secondary, .btn-google {
+        height: 42px;
+        font-size: 0.85rem;
+    }
+
+    footer { margin-top: 18px; }
+}
