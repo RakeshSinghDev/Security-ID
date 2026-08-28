@@ -15,7 +15,11 @@
     --font-main: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
 body {
     font-family: var(--font-main);
@@ -69,6 +73,7 @@ body {
     gap: 12px;
     margin-bottom: 24px;
 }
+
 .branding-logo h2 {
     font-size: 1.5rem;
     font-weight: 700;
@@ -160,7 +165,9 @@ body {
     box-shadow: 0 2px 6px rgba(23, 59, 214, 0.18);
 }
 
-.brand-icon svg { display: block; }
+.brand-icon svg {
+    display: block;
+}
 
 
 /* ============================================================
@@ -201,6 +208,7 @@ body {
 .progress-step.active {
     color: var(--primary);
 }
+
 .progress-step.active .step-circle {
     border-color: var(--primary);
     background: var(--primary);
@@ -210,6 +218,7 @@ body {
 .progress-step.completed {
     color: var(--success);
 }
+
 .progress-step.completed .step-circle {
     border-color: var(--success);
     background: var(--success);
@@ -222,6 +231,7 @@ body {
     background: #dce1eb;
     margin-top: -14px;
 }
+
 .progress-line.completed {
     background: var(--success);
 }
@@ -298,12 +308,15 @@ select {
     transition: border-color 0.2s;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 2px rgba(23, 59, 214, 0.08);
 }
 
-input::placeholder { color: #b0b8c8; }
+input::placeholder {
+    color: #b0b8c8;
+}
 
 
 /* ============================================================
@@ -314,11 +327,15 @@ input::placeholder { color: #b0b8c8; }
     display: flex;
     gap: 8px;
 }
+
 .mobile-input-group select {
     width: 110px;
     cursor: pointer;
 }
-.mobile-input-group input { flex: 1; }
+
+.mobile-input-group input {
+    flex: 1;
+}
 
 
 /* ============================================================
@@ -328,9 +345,11 @@ input::placeholder { color: #b0b8c8; }
 .password-input {
     position: relative;
 }
+
 .password-input input {
     padding-right: 42px;
 }
+
 .btn-toggle-password {
     position: absolute;
     right: 12px;
@@ -348,12 +367,14 @@ input::placeholder { color: #b0b8c8; }
     font-size: 0.75rem;
     color: #6b7280;
 }
+
 .password-reqs li {
     display: flex;
     align-items: center;
     gap: 6px;
     margin-bottom: 3px;
 }
+
 .password-reqs span {
     width: 14px;
     height: 14px;
@@ -365,12 +386,78 @@ input::placeholder { color: #b0b8c8; }
     font-size: 9px;
     color: white;
 }
+
 .password-reqs span::after {
     content: '✓';
 }
+
+.password-strength {
+    margin-top: 12px;
+}
+
+.password-strength-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+#password-strength-text {
+    font-weight: 600;
+}
+
+.password-strength-bar {
+    width: 100%;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#password-strength-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 10px;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+#password-strength-fill.weak {
+    width: 33%;
+    background: red;
+}
+
+#password-strength-fill.medium {
+    width: 66%;
+    background: #f59e0b;
+
+}
+
+#password-strength-fill.strong {
+    width: 100%;
+    background: #22c55e;
+}
+
+#password-strength-text.weak {
+    color: red;
+}
+
+#password-strength-text.medium {
+    color: #f59e0b;
+}
+
+#password-strength-text.strong {
+    color: #22c55e;
+
+}
+
+
+
 .password-reqs li.met {
     color: var(--success);
 }
+
 .password-reqs li.met span {
     background: var(--success);
 }
@@ -386,12 +473,14 @@ input::placeholder { color: #b0b8c8; }
     gap: 8px;
     margin-bottom: 16px;
 }
+
 .checkbox-group input[type="checkbox"] {
     width: auto;
     height: auto;
     margin-top: 3px;
     accent-color: var(--primary);
 }
+
 .checkbox-group label {
     margin: 0;
     font-size: 0.78rem;
@@ -399,6 +488,7 @@ input::placeholder { color: #b0b8c8; }
     color: #5f6878;
     line-height: 1.4;
 }
+
 .checkbox-group label a {
     color: var(--primary);
     font-weight: 600;
@@ -411,6 +501,7 @@ input::placeholder { color: #b0b8c8; }
     margin-bottom: 16px;
     font-size: 0.8rem;
 }
+
 .checkbox-label {
     display: flex;
     align-items: center;
@@ -418,6 +509,7 @@ input::placeholder { color: #b0b8c8; }
     color: var(--text-muted);
     cursor: pointer;
 }
+
 .checkbox-label input {
     width: auto !important;
     height: auto !important;
@@ -429,7 +521,9 @@ input::placeholder { color: #b0b8c8; }
    BUTTONS
    ============================================================ */
 
-.btn-primary, .btn-secondary, .btn-google {
+.btn-primary,
+.btn-secondary,
+.btn-google {
     width: 100%;
     height: 43px;
     border-radius: 6px;
@@ -449,7 +543,11 @@ input::placeholder { color: #b0b8c8; }
     background: var(--primary);
     color: white;
 }
-.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
 .btn-primary:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -460,14 +558,20 @@ input::placeholder { color: #b0b8c8; }
     color: var(--text);
     border: 1px solid var(--border);
 }
-.btn-secondary:hover { background: var(--bg); }
+
+.btn-secondary:hover {
+    background: var(--bg);
+}
 
 .btn-google {
     background: white;
     color: var(--text);
     border: 1px solid var(--border);
 }
-.btn-google:hover { background: #f8f9fa; }
+
+.btn-google:hover {
+    background: #f8f9fa;
+}
 
 .btn-link {
     background: transparent;
@@ -478,6 +582,7 @@ input::placeholder { color: #b0b8c8; }
     font-size: inherit;
     font-family: inherit;
 }
+
 .btn-link:disabled {
     color: var(--text-muted);
     cursor: not-allowed;
@@ -500,11 +605,18 @@ a {
     text-decoration: none;
     font-weight: 600;
 }
-a:hover { text-decoration: underline; }
 
-.link { font-size: 0.8rem; }
+a:hover {
+    text-decoration: underline;
+}
 
-.hidden { display: none !important; }
+.link {
+    font-size: 0.8rem;
+}
+
+.hidden {
+    display: none !important;
+}
 
 
 /* ============================================================
@@ -537,13 +649,22 @@ a:hover { text-decoration: underline; }
     justify-content: center;
     margin-bottom: 18px;
 }
+
 .icon-circle.lg {
     width: 68px;
     height: 68px;
     margin: 0 auto 24px;
 }
-.icon-blue { background: rgba(23, 59, 214, 0.08); color: var(--primary); }
-.icon-green { background: rgba(22, 163, 74, 0.08); color: var(--success); }
+
+.icon-blue {
+    background: rgba(23, 59, 214, 0.08);
+    color: var(--primary);
+}
+
+.icon-green {
+    background: rgba(22, 163, 74, 0.08);
+    color: var(--success);
+}
 
 .otp-container {
     display: flex;
@@ -551,6 +672,7 @@ a:hover { text-decoration: underline; }
     justify-content: center;
     margin: 24px 0 16px;
 }
+
 .otp-container input {
     width: 43px;
     height: 47px;
@@ -566,14 +688,21 @@ a:hover { text-decoration: underline; }
     color: var(--text-muted);
     margin-bottom: 20px;
 }
-.timer strong { color: var(--primary); font-weight: 700; }
+
+.timer strong {
+    color: var(--primary);
+    font-weight: 700;
+}
 
 .resend-container {
     text-align: center;
     font-size: 0.8rem;
     color: var(--text-muted);
 }
-.resend-container p { margin-bottom: 4px; }
+
+.resend-container p {
+    margin-bottom: 4px;
+}
 
 
 /* ============================================================
@@ -596,12 +725,16 @@ a:hover { text-decoration: underline; }
     cursor: pointer;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
+
 .method-card:hover {
     border-color: var(--primary);
     box-shadow: 0 0 0 2px rgba(23, 59, 214, 0.06);
 }
 
-.method-icon { color: var(--primary); flex-shrink: 0; }
+.method-icon {
+    color: var(--primary);
+    flex-shrink: 0;
+}
 
 .method-details h3 {
     font-size: 0.95rem;
@@ -611,6 +744,7 @@ a:hover { text-decoration: underline; }
     align-items: center;
     gap: 8px;
 }
+
 .method-details p {
     font-size: 0.8rem;
     color: var(--text-muted);
@@ -641,6 +775,7 @@ a:hover { text-decoration: underline; }
     color: var(--text-muted);
     margin-bottom: 8px;
 }
+
 .manual-setup summary {
     cursor: pointer;
     margin-bottom: 8px;
@@ -665,7 +800,9 @@ a:hover { text-decoration: underline; }
    SUCCESS SCREEN
    ============================================================ */
 
-.text-center { text-align: center; }
+.text-center {
+    text-align: center;
+}
 
 .status-list {
     text-align: left;
@@ -682,7 +819,9 @@ a:hover { text-decoration: underline; }
     font-size: 0.95rem;
 }
 
-.text-green { color: var(--success); }
+.text-green {
+    color: var(--success);
+}
 
 
 /* ============================================================
@@ -703,8 +842,14 @@ a:hover { text-decoration: underline; }
     margin-bottom: 12px;
     font-size: 0.88rem;
 }
-.info-row .label { color: var(--text-muted); }
-.info-row .value { font-weight: 600; }
+
+.info-row .label {
+    color: var(--text-muted);
+}
+
+.info-row .value {
+    font-weight: 600;
+}
 
 .status-badge {
     display: inline-flex;
@@ -717,6 +862,7 @@ a:hover { text-decoration: underline; }
     padding: 4px 10px;
     border-radius: 12px;
 }
+
 .status-badge .dot {
     width: 6px;
     height: 6px;
@@ -758,7 +904,7 @@ a:hover { text-decoration: underline; }
     border-radius: 8px;
     font-size: 0.85rem;
     z-index: 1000;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
 
@@ -778,8 +924,13 @@ footer {
    UTILITIES
    ============================================================ */
 
-.mt-2 { margin-top: 8px; }
-.mt-4 { margin-top: 16px; }
+.mt-2 {
+    margin-top: 8px;
+}
+
+.mt-4 {
+    margin-top: 16px;
+}
 
 
 /* ============================================================
@@ -809,8 +960,13 @@ footer {
         margin-bottom: 0;
     }
 
-    .progress-container { display: none; }
-    .step-label { display: none; }
+    .progress-container {
+        display: none;
+    }
+
+    .step-label {
+        display: none;
+    }
 
     .web-layout-container .card-container,
     .card-container {
@@ -822,8 +978,13 @@ footer {
         min-height: calc(100vh - 120px);
     }
 
-    .screen-title { font-size: 1.25rem; }
-    .screen-subtitle { font-size: 0.85rem; }
+    .screen-title {
+        font-size: 1.25rem;
+    }
+
+    .screen-subtitle {
+        font-size: 0.85rem;
+    }
 
     .mobile-nav {
         max-width: 100%;
@@ -846,10 +1007,14 @@ footer {
         font-size: 0.85rem;
     }
 
-    .btn-primary, .btn-secondary, .btn-google {
+    .btn-primary,
+    .btn-secondary,
+    .btn-google {
         height: 42px;
         font-size: 0.85rem;
     }
 
-    footer { margin-top: 18px; }
+    footer {
+        margin-top: 18px;
+    }
 }

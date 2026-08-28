@@ -23,13 +23,17 @@ const register = async (req, res) => {
         }
 
         // Password length
-        if (password.length < 8) {
+        const hasLength = password.length >= 8;
+        const hasUpper = /[A-Z]/.test(password);
+        const hasNumber = /[0-9]/.test(password);
+        const hasSpecial = /[^A-Za-z0-9]/.test(password);
+
+        if (!hasLength || !hasUpper || !hasNumber || !hasSpecial) {
             return res.status(400).json({
                 success: false,
-                message: "Password must contain at least 8 characters"
+                message: "password must be Strong at least 8 characters, one uppercase letter, one number, and one special character"
             });
         }
-
         // Email format
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

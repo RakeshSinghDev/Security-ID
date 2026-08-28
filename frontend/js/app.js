@@ -72,12 +72,46 @@ function setupEventListeners() {
   const regPassword = document.getElementById('reg-password');
   regPassword.addEventListener('input', () => {
     const v = regPassword.value;
-    document.getElementById('req-length').classList.toggle('met', v.length >= 8);
-    document.getElementById('req-upper').classList.toggle('met', /[A-Z]/.test(v));
-    document.getElementById('req-number').classList.toggle('met', /[0-9]/.test(v));
-    document.getElementById('req-special').classList.toggle('met', /[^A-Za-z0-9]/.test(v));
-  });
+    const hasLength = v.length >= 8;
+    const hasUpper = /[A-Z]/.test(v);
+    const hasNumber = /[0-9]/.test(v);
+    const hasSpecial = /[^A-Za-z0-9]/.test(v);
 
+    document.getElementById('req-length').classList.toggle('met', hasLength);
+    document.getElementById('req-upper').classList.toggle('met', hasUpper);
+    document.getElementById('req-number').classList.toggle('met', hasNumber);
+    document.getElementById('req-special').classList.toggle('met', hasSpecial)
+
+    let score = 0;
+    if (hasLength) score++;
+    if (hasUpper) score++;
+    if (hasNumber) score++;
+    if (hasSpecial) score++;
+
+    const strengthText = document.getElementById('password-strength-text');
+    const strengthFill = document.getElementById('password-strength-fill');
+
+    strengthText.classList.remove('weak', 'medium', 'strong');
+
+    strengthFill.classList.remove('weak', 'medium', 'strong');
+    if (score <= 1) {
+      strengthText.textContent = 'weak';
+      strengthText.classList.add('weak');
+      strengthFill.classList.add('weak');
+
+    }
+    else if (score <= 3) {
+      strengthText.textContent = 'Medium';
+
+      strengthText.classList.add('medium');
+    }
+    else {
+      strengthText.textContent = 'strong';
+      strengthText.classList.add('strong');
+      strengthFill.classList.add('strong');
+
+    }
+  })
   // Forms
   document.getElementById('form-register').addEventListener('submit', handleRegister);
   document.getElementById('form-login').addEventListener('submit', handleLogin);
